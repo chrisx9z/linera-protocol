@@ -55,19 +55,18 @@ This manual was tested with the following Rust toolchain:
 You may install the Linera binaries with
 
 ```bash
-cargo install --locked linera-storage-service@{{#include ../../RELEASE_VERSION}}
-cargo install --locked linera-service@{{#include ../../RELEASE_VERSION}}
+cargo install --locked linera-storage-service@0.16.0
+cargo install --locked linera-service@0.16.0
 ```
 
 and use `linera-sdk` as a library for Linera Wasm applications:
 
 ```bash
-cargo add linera-sdk@{{#include ../../RELEASE_VERSION}}
+cargo add linera-sdk@0.16.0
 ```
 
-The version number `{{#include ../../RELEASE_VERSION}}` corresponds to the
-current Testnet of Linera. The minor version may change frequently but should
-not induce breaking changes.
+The version number `0.16.0` corresponds to the current Testnet of Linera. The
+minor version may change frequently but should not induce breaking changes.
 
 ## Installing from GitHub
 
@@ -76,7 +75,7 @@ Download the source from [GitHub](https://github.com/linera-io/linera-protocol):
 ```bash
 git clone https://github.com/linera-io/linera-protocol.git
 cd linera-protocol
-git checkout -t origin/{{#include ../../RELEASE_BRANCH}}  # Current release branch
+git checkout -t origin/testnet_conway  # Current release branch
 ```
 
 To install the Linera toolchain locally from source, you may run:

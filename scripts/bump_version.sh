@@ -81,4 +81,12 @@ echo "Updated docs/RELEASE_VERSION"
 echo -n "$(git -C "$ROOT" rev-parse HEAD)" > "$ROOT/docs/RELEASE_HASH"
 echo "Updated docs/RELEASE_HASH"
 
+# 6. Update concrete release versions in installation commands.
+INSTALLATION_DOC="$ROOT/docs/developers/getting_started/installation.md"
+sed -i '' "s/linera-storage-service@$OLD_VERSION/linera-storage-service@$NEW_VERSION/g" "$INSTALLATION_DOC"
+sed -i '' "s/linera-service@$OLD_VERSION/linera-service@$NEW_VERSION/g" "$INSTALLATION_DOC"
+sed -i '' "s/linera-sdk@$OLD_VERSION/linera-sdk@$NEW_VERSION/g" "$INSTALLATION_DOC"
+sed -i '' "s/The version number \`$OLD_VERSION\`/The version number \`$NEW_VERSION\`/g" "$INSTALLATION_DOC"
+echo "Updated installation documentation release version"
+
 echo "Done. Version bumped to $NEW_VERSION."
