@@ -99,5 +99,15 @@ single-leader mode whenever all multi-leader rounds fail during periods of high
 contention. Chains that very often have high activity from multiple owners can
 set the number of multi-leader rounds to 0.
 
+When opening a multi-owner chain or changing ownership, the CLI exposes these
+concepts directly:
+
+- `--super-owners` sets the public keys that can propose in the fast round.
+- `--owners` sets the regular owners and their weights as a JSON map.
+- `--multi-leader-rounds` sets how many rounds allow every regular owner to
+  propose before the chain switches to single-leader rounds. Setting it to `0`
+  skips multi-leader rounds; setting it to `null` keeps every round
+  multi-leader.
+
 For more detail and examples on how to open and close chains, see the wallet
 section on [chain management](wallets.md#opening-a-chain).
